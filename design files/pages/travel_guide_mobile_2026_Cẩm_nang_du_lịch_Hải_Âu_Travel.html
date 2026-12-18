@@ -1,0 +1,813 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cẩm nang du lịch | Hải Âu Travel</title>
+  <link rel="\&#34;icon\&#34;" type="\&#34;image/svg+xml\&#34;" href="\&#34;../../images/favicon.svg\&#34;">
+  <link rel="\&#34;icon\&#34;" type="\&#34;image/png\&#34;" href="\&#34;../../images/favicon.png\&#34;">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'deep-navy': '#173B4D',
+            'on-deep-navy': '#FFFFFF',
+            'ocean-blue': '#247B91',
+            'on-ocean-blue': '#FFFFFF',
+            'soft-aqua': '#DCEFEB',
+            'on-soft-aqua': '#173B4D',
+            'warm-coral': '#F18B58',
+            'on-warm-coral': '#173B4D',
+            'surface': '#FFFFFF',
+            'surface-light': '#F6F8F7',
+            'on-surface': '#1C2B32',
+            'on-surface-muted': '#4E6068',
+            'outline': '#DCE3E1',
+          },
+          fontFamily: {
+            'display': ['"Be Vietnam Pro"', 'sans-serif'],
+            'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+            'title': ['"Be Vietnam Pro"', 'sans-serif'],
+            'body': ['"Be Vietnam Pro"', 'sans-serif'],
+            'label': ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-xl': ['54px', { lineHeight: '64px', letterSpacing: '-0.8px', fontWeight: '700' }],
+            'display-xl-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+            'title-md': ['17px', { lineHeight: '25px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+          },
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .mobile-menu-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-menu-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-menu-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition:
+        grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-menu-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mobile-menu-inner {
+      overflow: hidden;
+    }
+    .mobile-menu-item {
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 150ms ease,
+        color 150ms ease;
+    }
+    .mobile-menu-panel.is-open .mobile-menu-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .mobile-menu-panel.is-open .mobile-menu-item:nth-child(1) { transition-delay: 40ms; }
+    .mobile-menu-panel.is-open .mobile-menu-item:nth-child(2) { transition-delay: 75ms; }
+    .mobile-menu-panel.is-open .mobile-menu-item:nth-child(3) { transition-delay: 110ms; }
+    .mobile-menu-panel.is-open .mobile-menu-item:nth-child(4) { transition-delay: 145ms; }
+    .mobile-menu-panel.is-open .mobile-menu-item:nth-child(5) { transition-delay: 180ms; }
+    .mobile-menu-panel.is-open .mobile-menu-item:nth-child(6) { transition-delay: 215ms; }
+    .mobile-menu-panel.is-open .mobile-menu-item:nth-child(7) { transition-delay: 250ms; }
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-menu-backdrop, .mobile-menu-panel, .mobile-menu-item {
+        transition: none !important;
+        transition-delay: 0ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- HEADER (Shared Shell with TrangChuEditorial, ChiTietTour, DanhSachTourDiscovery) -->
+  <header class="sticky top-0 z-50 bg-surface/95 border-b border-outline">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-8 lg:px-12 h-16 flex items-center justify-between gap-6">
+      <a href="../trang-chu-editorial-mobile/TrangChuEditorialMobile.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-blue rounded-md">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-deep-navy text-on-deep-navy">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="22.5" cy="9.5" r="3.2" fill="#F18B58"></circle>
+            <path d="M18.8 12.4C17.4 8.6 15.2 5.2 12.6 3.2C13.6 6.8 15.2 10.2 17.2 13.0L18.8 12.4Z" fill="currentColor" fill-opacity="0.7"></path>
+            <path d="M3.5 24.5C11.2 21.8 17.8 17.6 22.8 12.4C24.2 11.0 26.2 10.2 28.5 10.3C26.4 11.6 24.8 13.2 23.2 15.2C18.4 21.2 11.4 24.8 3.5 24.5Z" fill="currentColor"></path>
+            <path d="M16.2 14.2C12.8 10.4 8.4 7.4 4.2 6.0C6.4 9.8 10.2 13.4 14.8 16.0L16.2 14.2Z" fill="currentColor"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy tracking-tight">Hải Âu Travel</span>
+      </a>
+
+      <nav aria-label="Menu chính" class="hidden lg:flex items-center gap-7">
+        <a href="../trang-chu-editorial-mobile/TrangChuEditorialMobile.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-ocean-blue transition-colors">Trang chủ</a>
+        <a href="../danh-sach-tour-discovery-mobile/DanhSachTourDiscoveryMobile.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-ocean-blue transition-colors">Tour du lịch</a>
+        <a href="#top" class="font-label text-label-md text-ocean-blue font-semibold">Cẩm nang</a>
+        <a href="../gioi-thieu-mobile/GioiThieuMobile.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-ocean-blue transition-colors">Giới thiệu</a>
+        <a href="../lien-he-mobile/LienHeMobile.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-ocean-blue transition-colors">Liên hệ</a>
+      </nav>
+
+      <div class="flex items-center gap-5 shrink-0">
+        <a href="tel:19006868" class="hidden sm:inline-flex items-center gap-1.5 text-deep-navy hover:text-ocean-blue transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">1900 6868</span>
+        </a>
+
+        <a href="../chi-tiet-tour-mobile/ChiTietTourMobile.html#booking-form" class="hidden sm:inline-flex items-center justify-center px-5 py-2 rounded-md bg-warm-coral text-on-warm-coral font-label text-label-lg hover:brightness-95 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-navy transition-[transform,filter] duration-150">
+          <span data-design-text-token="label-lg">Đặt tour</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-outline bg-surface text-deep-navy hover:bg-surface-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-blue transition-colors duration-150 cursor-pointer">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-[22px] transition-transform duration-200" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu-backdrop" class="mobile-menu-backdrop fixed inset-x-0 top-16 bottom-0 z-40 bg-deep-navy/35 backdrop-blur-[2px] lg:hidden" aria-hidden="true"></div>
+
+    <div id="mobile-menu" class="mobile-menu-panel absolute inset-x-0 top-full z-50 lg:hidden bg-surface border-b border-outline rounded-b-2xl shadow-2xl" aria-hidden="true">
+      <div class="mobile-menu-inner">
+        <nav aria-label="Menu di động" class="px-5 pt-4 pb-5 flex flex-col gap-1.5">
+          <div class="mobile-menu-item px-1 pb-1">
+            <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Khám phá cùng Hải Âu</span>
+          </div>
+          <a href="../trang-chu-editorial-mobile/TrangChuEditorialMobile.html" class="mobile-menu-item flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-on-surface hover:bg-surface-light font-medium">
+            <span class="inline-flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface-light text-ocean-blue shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span></span>
+              <span class="font-label text-label-lg">Trang chủ</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../danh-sach-tour-discovery-mobile/DanhSachTourDiscoveryMobile.html" class="mobile-menu-item flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-on-surface hover:bg-surface-light font-medium">
+            <span class="inline-flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface-light text-ocean-blue shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span></span>
+              <span class="font-label text-label-lg">Tour du lịch</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="#top" class="mobile-menu-item flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-soft-aqua/85 text-deep-navy font-semibold">
+            <span class="inline-flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-ocean-blue text-on-ocean-blue shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span></span>
+              <span class="font-label text-label-lg">Cẩm nang</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-ocean-blue" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../gioi-thieu-mobile/GioiThieuMobile.html" class="mobile-menu-item flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-on-surface hover:bg-surface-light font-medium">
+            <span class="inline-flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface-light text-ocean-blue shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span></span>
+              <span class="font-label text-label-lg">Giới thiệu</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../lien-he-mobile/LienHeMobile.html" class="mobile-menu-item flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-on-surface hover:bg-surface-light font-medium">
+            <span class="inline-flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface-light text-ocean-blue shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span></span>
+              <span class="font-label text-label-lg">Liên hệ</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </a>
+          <div class="mobile-menu-item pt-3 mt-1.5 border-t border-outline">
+            <div class="rounded-xl bg-surface-light border border-outline p-3.5 flex items-center justify-between gap-3">
+              <a href="tel:19006868" class="inline-flex items-center gap-2.5 text-deep-navy">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface border border-outline text-ocean-blue">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                </span>
+                <span class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-muted">Tư vấn 24/7</span>
+                  <span class="font-label text-label-lg font-semibold tabular-nums">1900 6868</span>
+                </span>
+              </a>
+              <a href="../chi-tiet-tour-mobile/ChiTietTourMobile.html#booking-form" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg bg-warm-coral text-on-warm-coral font-label text-label-md font-semibold shadow-sm hover:brightness-95 transition-all">
+                <span>Đặt tour</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- PAGE INTRODUCTION -->
+    <section class="bg-surface-light border-b border-outline pt-7 pb-8 lg:pt-10 lg:pb-10">
+      <div class="max-w-[1320px] mx-auto px-5 md:px-8 lg:px-12 flex flex-col gap-6">
+        <nav aria-label="Đường dẫn" class="flex items-center gap-2 text-body-sm text-on-surface-muted">
+          <a href="../trang-chu-editorial-mobile/TrangChuEditorialMobile.html" class="hover:text-ocean-blue transition-colors">Trang chủ</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-deep-navy font-medium">Cẩm nang du lịch</span>
+        </nav>
+
+        <header class="w-full flex flex-col gap-2.5">
+          <h1 data-design-text-token="display-xl" class="w-full font-display text-display-xl-mobile md:text-headline-lg lg:text-display-xl text-deep-navy">
+            Cẩm nang &amp; Cảm hứng du lịch
+          </h1>
+          <p data-design-text-token="body-lg" class="w-full font-body text-body-md lg:text-body-lg text-on-surface-muted">
+            Kinh nghiệm thực tế, lịch trình theo mùa và ẩm thực bản địa từ hướng dẫn viên Hải Âu.
+          </p>
+        </header>
+
+        <!-- Category Tabs + Compact Search -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-2 border-t border-outline">
+          <div role="tablist" aria-label="Chủ đề bài viết" class="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <button type="button" role="tab" aria-selected="true" data-cat="all" class="cat-tab py-2 text-label-md font-label text-deep-navy font-semibold border-b-2 border-deep-navy transition-colors cursor-pointer">
+              Tất cả bài viết
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="experience" class="cat-tab py-2 text-label-md font-label text-on-surface-muted hover:text-deep-navy border-b-2 border-transparent transition-colors cursor-pointer">
+              Kinh nghiệm đi tour
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="destination" class="cat-tab py-2 text-label-md font-label text-on-surface-muted hover:text-deep-navy border-b-2 border-transparent transition-colors cursor-pointer">
+              Điểm đến
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="cuisine" class="cat-tab py-2 text-label-md font-label text-on-surface-muted hover:text-deep-navy border-b-2 border-transparent transition-colors cursor-pointer">
+              Ẩm thực địa phương
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="itinerary" class="cat-tab py-2 text-label-md font-label text-on-surface-muted hover:text-deep-navy border-b-2 border-transparent transition-colors cursor-pointer">
+              Lịch trình gợi ý
+            </button>
+          </div>
+
+          <div class="w-full lg:w-72 bg-surface border border-outline rounded-md px-3 py-1.5 flex items-center gap-2 focus-within:border-ocean-blue transition-colors">
+            <span class="material-symbols-outlined text-ocean-blue text-[18px] shrink-0" aria-hidden="true">search</span>
+            <input id="article-search" type="text" placeholder="Tìm bài viết, điểm đến..." class="w-full border-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-muted/75 focus:ring-0 bg-transparent">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED EDITORIAL STORY + ARTICLE GRID -->
+    <section class="bg-surface py-10 lg:py-14">
+      <div class="max-w-[1320px] mx-auto px-5 md:px-8 lg:px-12 flex flex-col gap-12">
+
+        <!-- FEATURED STORY (55% Photo / 45% Story) -->
+        <article id="featured-article" class="article-record group flex flex-col lg:flex-row gap-6 lg:gap-10 pb-10 border-b border-outline items-stretch" data-cat="destination" data-title="mùa thu lá đỏ kyoto góc phố cổ bình yên nhật bản">
+          <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="lg:w-[55%] shrink-0 block rounded-md overflow-hidden aspect-[16/10] lg:aspect-[16/11] bg-surface-light">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcK8ddyMyVZgGjwTp8bg3lF1WfpWCTBh2lWm093h1KFNdzAT13IrK8hO3BF8xXRQDrfFfPHHqhJ7py2RpXAjJBuxwCItVxwk8MTtuGQRpz7zwWdt8GvVeHIDJcANT-Xf6Ihv-xWiMBSWcMxoEnudO0a4RGmptkUjTvcTQtZYoYuqrW7f94eR8cTy24sCNEN9gZLDhCWmMHFofa7JUxqtrdLUi0-L9utWu2nwyokWMTfR2T" alt="Phố cổ Kyoto mùa thu lá đỏ bình yên tại Nhật Bản" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+          </a>
+
+          <div class="lg:w-[45%] flex flex-col justify-between gap-5 py-1">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center gap-3 text-label-sm font-label">
+                <span class="text-ocean-blue font-semibold uppercase tracking-wider">Bài viết nổi bật</span>
+                <span aria-hidden="true" class="text-outline">•</span>
+                <span class="text-on-surface-muted">Điểm đến</span>
+              </div>
+
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-md lg:text-headline-lg text-deep-navy">
+                <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="hover:text-ocean-blue transition-colors">
+                  Mùa thu Kyoto &amp; 5 góc phố cổ bình yên
+                </a>
+              </h2>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                Dậy sớm dạo vườn rêu Arashiyama và những con ngõ trà đạo tĩnh lặng ở phố cổ Higashiyama.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-outline flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrwlhNbf2n8RI645f8wprgF6HuyZTgoUA5Zj--a3zKx24A6emjzPH76CFdmO0JWLyd95DDj-_AV7KIIy1ecyszPUrI5q4Jy0uhogX8riml5uRvVOCV_LmL3GVWNEdI651HlF1SUkQReWHZcLGrHyT_UuUwSng3M6HTLOjqvj-a9fgJvmhv4fjRU23Vjt78cfExcMQA6z4r7fY4ggyZ7gi24mU-cffXGNusnKCirBOSt9UO" alt="Chân dung tác giả Minh Linh" class="w-10 h-10 rounded-full object-cover">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Minh Linh</span>
+                  <span class="text-label-sm text-on-surface-muted tabular-nums">14/12/2026</span>
+                </div>
+              </div>
+
+              <a href="../danh-sach-tour-discovery-mobile/DanhSachTourDiscoveryMobile.html?q=Nh%E1%BA%ADt%20B%E1%BA%A3n" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-deep-navy text-on-deep-navy font-label text-label-lg hover:bg-ocean-blue hover:-translate-y-0.5 transition-[transform,background-color] duration-150">
+                <span>Khám phá tour Nhật Bản</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- EDITORIAL ARTICLES GRID (3 cols wide desktop, 2 cols tablet, 1 col mobile) -->
+        <div id="article-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-11 items-stretch">
+
+          <!-- Article 1 -->
+          <article class="article-record article-grid-item group flex flex-col h-full" data-cat="cuisine" data-title="bản đồ món ngon hội an đà nẵng cao lầu mì quảng">
+            <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="block rounded-md overflow-hidden aspect-[4/3] bg-surface-light">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOMiCE6Zymo30ZuEVkp16I8eDTWg4SyAz2BjQvPVzE4xfqD-uM-eEzEze4iplcme4z16-A8Iy3UvvUvAQ61IglH09guVXOgTrw4Fz28BQ8iquOtCb5sJ50ZiYZB4wqtCsPeL2-x0RW22DPhr63DGusnxbe4fVP9Hcb4tFDF63u206G1_OQODf2sfXVJUOWv6L_c2tuDyacVnZfEgKo-34T9v-_q5tj2qH1Luk6gafW77ULtg" alt="Mâm ẩm thực địa phương Việt Nam phong phú và tươi ngon" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500">
+            </a>
+            <div class="pt-4 flex flex-col flex-1 gap-2.5">
+              <div class="flex items-center gap-2.5 text-label-sm text-ocean-blue font-medium">
+                <span>Ẩm thực địa phương</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy text-balance">
+                <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="hover:text-ocean-blue transition-colors">Bản đồ món ngon Hội An – Đà Nẵng từ sáng tới đêm</a>
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+                Từ tô mì Quảng đậm đà buổi sáng, ly nước mót thảo mộc chiều muộn đến hàng cao lầu hơn 40 năm tuổi trong hẻm nhỏ phố cổ.
+              </p>
+              <div class="mt-auto pt-3 border-t border-outline flex items-center justify-between text-label-sm text-on-surface-muted">
+                <div class="flex items-center gap-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMLZ4vx4SkY8tLugbEVZd7wMxgLN2EkFpFpps1Z2ELnBaEgzimEWZfoWRUSSzqP6Vxg7mFKPF0IwPhURQcju7slq4bDO7Dlw9jDE_A4NAxpIfneWlvvDxB74iO3yyJFb8Q46c2IZm8wKaf21Ny1BEOr-2LOEMwxDqDFMar68b_5lGi3koQj31Zy0iX7TMhYsAlosTLs2_WZBmlasMxVNAqLxpWoW20QDzRDyYLZQ-Zef5i5Q" alt="Tác giả Quang Minh" class="w-6 h-6 rounded-full object-cover">
+                  <span class="text-deep-navy font-medium">Quang Minh</span>
+                </div>
+                <span class="tabular-nums">11/12/2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="article-record article-grid-item group flex flex-col h-full" data-cat="experience" data-title="đi sapa tháng mấy đẹp nhất săn mây trang phục">
+            <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="block rounded-md overflow-hidden aspect-[4/3] bg-surface-light">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEYZ64YtzbDm06fCzTF7JgnjRFah-EaelOwCAfpN692aoRE2J2tXZkOKXmXEv7QfbWjhYH96P862ZJ6FxuMm385tcHAjYGnFOgJ18EVB3fBC_vF2QinqthNRXb2AEC8AgqJbfjqUloFuv40eQLPtX0Vpb8YKqsQGzyoDAge-c5xaNPyrxpVGy_c-LCfqcOZJ7ZCdvBDkmrSTBF2nb8mob7qBDaWn8bM4MLmdqLD7W8u2PFtATgSMsx4iBE1Z_iNw" srcset="https://lh3.googleusercontent.com/aida/ALJJyrCEYZ64YtzbDm06fCzTF7JgnjRFah-EaelOwCAfpN692aoRE2J2tXZkOKXmXEv7QfbWjhYH96P862ZJ6FxuMm385tcHAjYGnFOgJ18EVB3fBC_vF2QinqthNRXb2AEC8AgqJbfjqUloFuv40eQLPtX0Vpb8YKqsQGzyoDAge-c5xaNPyrxpVGy_c-LCfqcOZJ7ZCdvBDkmrSTBF2nb8mob7qBDaWn8bM4MLmdqLD7W8u2PFtATgSMsx4iBE1Z_iNw 1x, https://lh3.googleusercontent.com/aida/ALJJyrAMyYSD30mvGrN8Lt7B7gORRb8lKLlI-2XK9qTFQ8BEz8IpeXENJV-h-2J6fQC9bEDarOgRQN_Hd-r8WNE89r7nyokoN5HOe3KbFJNkJWxRuOWYNDa1UDgVoGLHy42SxO0Wp4R4BbdbUKLAU5GP6hULtlKwKQXg1T1tHK0HuZysfEcARdtwySNpSVUF2aY3P24vV-Zf6tfp8Nkd7yCq4A92f_U9Lyy7Y9Re3_GWWRF2_VhzlJZaHPGiSZvC62WWsYr- 3x" alt="Ruộng bậc thang Sapa ẩn hiện trong mây sớm" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" data-stitch-original-srcset="15d16175a7d6c48a===../../images/post_cover_sapa_clouds.jpg|||2b40a024da6ac4c9===../../images/retina/post-cover-sapa-clouds-3x.jpg">
+            </a>
+            <div class="pt-4 flex flex-col flex-1 gap-2.5">
+              <div class="flex items-center gap-2.5 text-label-sm text-ocean-blue font-medium">
+                <span>Kinh nghiệm đi tour</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy text-balance">
+                <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="hover:text-ocean-blue transition-colors">Đi Sapa tháng mấy đẹp nhất? Kinh nghiệm săn mây &amp; chuẩn bị đồ ấm</a>
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+                Gợi ý khung thời gian lý tưởng để đón biển mây trên đỉnh Fansipan và cách chọn lớp áo giữ nhiệt gọn nhẹ cho gia đình có trẻ nhỏ.
+              </p>
+              <div class="mt-auto pt-3 border-t border-outline flex items-center justify-between text-label-sm text-on-surface-muted">
+                <div class="flex items-center gap-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcCUeAt8MRNh0w9S64MVyA-iWj40YvQzUMEbW7zPQjITpB37ZR7Obh1p02PvL13VeATGyQevWMAVx0bg1RzGx7tc6lDnKTc2npJXP0WNyyrWGJDHfwEXRwV-Bl2co012RImzx-Dl1KqFOMHYvuEUrep8tkyie1uVEt6AKvatBsCfJYt11XUQXjKDwhcCHHankXtVCJ7JoYvDfq6TnSx1yOHXzSjHce-izWGMXZl9gcNFRblZk" alt="Tác giả Thu Hương" class="w-6 h-6 rounded-full object-cover">
+                  <span class="text-deep-navy font-medium">Thu Hương</span>
+                </div>
+                <span class="tabular-nums">08/12/2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 3 -->
+          <article class="article-record article-grid-item group flex flex-col h-full" data-cat="destination" data-title="phú quốc mùa nắng đẹp chọn nam đảo hay bắc đảo gia đình">
+            <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="block rounded-md overflow-hidden aspect-[4/3] bg-surface-light">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8Q2V2ACPhn_8Pypsvuaue8MEg-QHe99nJIn_8vYz8UNyFaUuINX7nKiGoG6TiePPDsYONWdv3AoXtJl-Ly8gqBH_H6v530udE0LGzIIPcF6tH2hNzLVr-P35RzW_RoQf56hrOZtjFQ0nTizaj3pZTXMGzL8oB1abM_gaqOhzafJbrQr19eiFLXJXA6gHSh7Bv5A-hK798LleEVslGqsKEtdHMErxiRKctA5g2XvQ-BCqcft0" alt="Biển xanh và hoàng hôn rực rỡ tại Phú Quốc" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500">
+            </a>
+            <div class="pt-4 flex flex-col flex-1 gap-2.5">
+              <div class="flex items-center gap-2.5 text-label-sm text-ocean-blue font-medium">
+                <span>Điểm đến</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy text-balance">
+                <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="hover:text-ocean-blue transition-colors">Phú Quốc mùa nắng đẹp: Chọn Nam Đảo hay Bắc Đảo cho gia đình?</a>
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+                So sánh nhanh trải nghiệm nghỉ dưỡng, bãi biển và thời gian di chuyển giữa hai khu vực để bạn chọn đúng lịch trình 3 ngày 2 đêm.
+              </p>
+              <div class="mt-auto pt-3 border-t border-outline flex items-center justify-between text-label-sm text-on-surface-muted">
+                <div class="flex items-center gap-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrwlhNbf2n8RI645f8wprgF6HuyZTgoUA5Zj--a3zKx24A6emjzPH76CFdmO0JWLyd95DDj-_AV7KIIy1ecyszPUrI5q4Jy0uhogX8riml5uRvVOCV_LmL3GVWNEdI651HlF1SUkQReWHZcLGrHyT_UuUwSng3M6HTLOjqvj-a9fgJvmhv4fjRU23Vjt78cfExcMQA6z4r7fY4ggyZ7gi24mU-cffXGNusnKCirBOSt9UO" alt="Tác giả Minh Linh" class="w-6 h-6 rounded-full object-cover">
+                  <span class="text-deep-navy font-medium">Minh Linh</span>
+                </div>
+                <span class="tabular-nums">04/12/2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 4 -->
+          <article class="article-record article-grid-item group flex flex-col h-full" data-cat="itinerary" data-title="48 giờ thong thả ở hà nội cà phê phố cổ hồ tây">
+            <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="block rounded-md overflow-hidden aspect-[4/3] bg-surface-light">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5D0vMpB3j22RQq9r7LQ6qmIT23HKEHMyP-9F6ip6ejyfYjBkFu51L10iqaPX1_OKj9jQuQn-_SUEQtuoTmhmpddv-q-1xilKk4fjUu8VsxF00djV1Qm0o0Hf0D8OjU86I5o257aSc0B6hLQReFLUUiP80uSrYofWyZNxaMjG16bF6CXYWEcLGIWI5CCq3W6OzqO5WcibEc_zHbgSw7iMI5M116DHUQ_WexwlhCuPj5ghJ13qHtZ-zNL4O7fYxJZY" srcset="https://lh3.googleusercontent.com/aida/ALJJyrB5D0vMpB3j22RQq9r7LQ6qmIT23HKEHMyP-9F6ip6ejyfYjBkFu51L10iqaPX1_OKj9jQuQn-_SUEQtuoTmhmpddv-q-1xilKk4fjUu8VsxF00djV1Qm0o0Hf0D8OjU86I5o257aSc0B6hLQReFLUUiP80uSrYofWyZNxaMjG16bF6CXYWEcLGIWI5CCq3W6OzqO5WcibEc_zHbgSw7iMI5M116DHUQ_WexwlhCuPj5ghJ13qHtZ-zNL4O7fYxJZY 1x, https://lh3.googleusercontent.com/aida/ALJJyrAp3H0ZRAH1wDC06Tr4KFYT0wsHV-RUSPwBYOvPkRAgRa2Tloo2H7EMUERgme7hYAgHE-rgI7XgKeVhJrDYZw_eUxKU8HC5-h2S3c6gmP-GpYBENt3MdoPpVy69GFuDxoJ80QeI9Hn8bjZhJakq-Yh2J548B3GPB-SeEsIW7DV45OMt8M6SOW22obECJU4AGazEYdjJtSt303_N9g53txjiFKHe8Y9Vw7-bD3j_B6gg5bAeQXXPu4aWV-R5rV0h4jmi4zE 3x" alt="Góc phố cổ Hà Nội trầm mặc và bình yên" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" data-stitch-original-srcset="c7b6a604d07ce39d===../../images/post_cover_hanoi_coffee.jpg|||18d1783516f95e19===../../images/retina/post-cover-hanoi-coffee-3x.jpg">
+            </a>
+            <div class="pt-4 flex flex-col flex-1 gap-2.5">
+              <div class="flex items-center gap-2.5 text-label-sm text-ocean-blue font-medium">
+                <span>Lịch trình gợi ý</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy text-balance">
+                <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="hover:text-ocean-blue transition-colors">48 giờ thong thả ở Hà Nội: Cà phê phố cổ, hồ Tây và ẩm thực mùa đông</a>
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+                Lịch trình cuối tuần nhẹ nhàng dành cho cặp đôi hoặc nhóm bạn muốn cảm nhận nhịp sống chậm rãi của thủ đô.
+              </p>
+              <div class="mt-auto pt-3 border-t border-outline flex items-center justify-between text-label-sm text-on-surface-muted">
+                <div class="flex items-center gap-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMLZ4vx4SkY8tLugbEVZd7wMxgLN2EkFpFpps1Z2ELnBaEgzimEWZfoWRUSSzqP6Vxg7mFKPF0IwPhURQcju7slq4bDO7Dlw9jDE_A4NAxpIfneWlvvDxB74iO3yyJFb8Q46c2IZm8wKaf21Ny1BEOr-2LOEMwxDqDFMar68b_5lGi3koQj31Zy0iX7TMhYsAlosTLs2_WZBmlasMxVNAqLxpWoW20QDzRDyYLZQ-Zef5i5Q" alt="Tác giả Quang Minh" class="w-6 h-6 rounded-full object-cover">
+                  <span class="text-deep-navy font-medium">Quang Minh</span>
+                </div>
+                <span class="tabular-nums">29/11/2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 5 -->
+          <article class="article-record article-grid-item group flex flex-col h-full" data-cat="experience" data-title="checklist chuẩn bị hành lý giấy tờ đi tour nhật bản lần đầu">
+            <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="block rounded-md overflow-hidden aspect-[4/3] bg-surface-light">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgnTGDEU7aJZxQ0n9XJw6JLHvvTn5jOGE_0uBJypUjS8W9w8cObuB-91NM9b9jI8yd5E0_X_a0lt1Q5puiKjxF0nw5a5VfW-hnzOh28-uDdkoWlsq2dORAvvJ1nFd8kvLq8BYp0ty1UB9FfbgmzANTyiHb7vIAC8R4VqrlbIrcDsFqO1f12ahZpp5SyHFFMkvgy--TO8mkqyliQ6leY5FKb5JA4P5rpfdnri6c1SHcxiCoHnF28BRPghQ3-okj8og" srcset="https://lh3.googleusercontent.com/aida/ALJJyrDgnTGDEU7aJZxQ0n9XJw6JLHvvTn5jOGE_0uBJypUjS8W9w8cObuB-91NM9b9jI8yd5E0_X_a0lt1Q5puiKjxF0nw5a5VfW-hnzOh28-uDdkoWlsq2dORAvvJ1nFd8kvLq8BYp0ty1UB9FfbgmzANTyiHb7vIAC8R4VqrlbIrcDsFqO1f12ahZpp5SyHFFMkvgy--TO8mkqyliQ6leY5FKb5JA4P5rpfdnri6c1SHcxiCoHnF28BRPghQ3-okj8og 1x, https://lh3.googleusercontent.com/aida/ALJJyrBz3JA2QBt_S9GYhYja0CGOVUNmfz2agOtLmiB4s0_piVH6j1FoUwMjgt2AaPwyF0lsSHeqz7-B-GknBQUiDSWGyYzD-5S7pnFhXguknWctJJu3FdKe0uBetGkUAsXjkFzXFR70ToSBXALlNIoIZYfgMBt4IrzdOu7Uyn31FTQ7i21ousdZyuqTKzoF_SRZCgs0meh8xJGG-ie0iWJXQhwbtyE_wmQfZIMk0RjCg868ooJzbepuwqcpU7IdUPdHvDWpkWd0 3x" alt="Hành lý gọn nhẹ, máy ảnh và hộ chiếu chuẩn bị cho chuyến du lịch Nhật Bản" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" data-stitch-original-srcset="5cdd5d6770be4f77===../../images/post_cover_japan_packing.jpg|||76203915d8c342f5===../../images/retina/post-cover-japan-packing-3x.jpg">
+            </a>
+            <div class="pt-4 flex flex-col flex-1 gap-2.5">
+              <div class="flex items-center gap-2.5 text-label-sm text-ocean-blue font-medium">
+                <span>Kinh nghiệm đi tour</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy text-balance">
+                <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="hover:text-ocean-blue transition-colors">Checklist chuẩn bị hành lý &amp; giấy tờ khi đi tour Nhật Bản lần đầu</a>
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+                Những lưu ý quan trọng về thẻ thanh toán, sim 4G, ổ cắm điện và quy định hành lý ký gửi để chuyến đi suôn sẻ từ sân bay.
+              </p>
+              <div class="mt-auto pt-3 border-t border-outline flex items-center justify-between text-label-sm text-on-surface-muted">
+                <div class="flex items-center gap-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcCUeAt8MRNh0w9S64MVyA-iWj40YvQzUMEbW7zPQjITpB37ZR7Obh1p02PvL13VeATGyQevWMAVx0bg1RzGx7tc6lDnKTc2npJXP0WNyyrWGJDHfwEXRwV-Bl2co012RImzx-Dl1KqFOMHYvuEUrep8tkyie1uVEt6AKvatBsCfJYt11XUQXjKDwhcCHHankXtVCJ7JoYvDfq6TnSx1yOHXzSjHce-izWGMXZl9gcNFRblZk" alt="Tác giả Thu Hương" class="w-6 h-6 rounded-full object-cover">
+                  <span class="text-deep-navy font-medium">Thu Hương</span>
+                </div>
+                <span class="tabular-nums">22/11/2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 6 -->
+          <article class="article-record article-grid-item group flex flex-col h-full" data-cat="destination" data-title="đà lạt đầu xuân những cung đường hoa đồi thông yên tĩnh">
+            <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="block rounded-md overflow-hidden aspect-[4/3] bg-surface-light">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNTJZB0C-ruU1VNQGXLjTbZSA461GebXD9As0NWqTHqTXm2JdlDnQBvn3_WLo73_tBG0lcWWJrVkavt8wPbenxfht93h51eCdsy4ZjPzchQUj2SBzec796Zn3FOPf7dBzqQ-lQvmMlO2D6hqvEgJ7xNia-KZmoNKLvrV3jJtWmVQgpp1AiXTHfb3DCFDGDY16ro9jFdJqbrVW36CMtDwr_ArShudMbKudP92B_oAMfo4ZFZzR8YCB4l8o7xHNS" srcset="https://lh3.googleusercontent.com/aida/ALJJyrBNTJZB0C-ruU1VNQGXLjTbZSA461GebXD9As0NWqTHqTXm2JdlDnQBvn3_WLo73_tBG0lcWWJrVkavt8wPbenxfht93h51eCdsy4ZjPzchQUj2SBzec796Zn3FOPf7dBzqQ-lQvmMlO2D6hqvEgJ7xNia-KZmoNKLvrV3jJtWmVQgpp1AiXTHfb3DCFDGDY16ro9jFdJqbrVW36CMtDwr_ArShudMbKudP92B_oAMfo4ZFZzR8YCB4l8o7xHNS 1x, https://lh3.googleusercontent.com/aida/ALJJyrCoZdP_8S4PsBzKhYtvCvAQN-nCFUuVj-Ski2Wdnb0Q4FNuRAWRAmmhbJXJxpoQm_25yV_73tDZXOIo2n73g3Vopyv68oLNwCPTzTzOYTXsbzTojspPnP2XFcfUuIzofvgokohkM-SIZg-hMA6Mxj8_9jY0i98Y9Ft34HrLfdwNHDlHkHpG0iRFSEHB5kyhZcxmOiznHzpnrzfSepccXi_iszIYhVMdJnewzURP482yriaAa_zq_gqQZipLwo2P7Xo 3x" alt="Cung đường rừng thông yên tĩnh trong sương sớm Đà Lạt" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" data-stitch-original-srcset="138dce88f665508c===../../images/post_cover_dalat_pine.jpg|||2decb900b060cabc===../../images/retina/post-cover-dalat-pine-3x.jpg">
+            </a>
+            <div class="pt-4 flex flex-col flex-1 gap-2.5">
+              <div class="flex items-center gap-2.5 text-label-sm text-ocean-blue font-medium">
+                <span>Điểm đến</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy text-balance">
+                <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="hover:text-ocean-blue transition-colors">Đà Lạt đầu xuân: Những cung đường hoa và đồi thông yên tĩnh</a>
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+                Gợi ý các góc săn sương sớm quanh hồ Tuyền Lâm và những quán cà phê gỗ nhìn ra thung lũng thông xanh.
+              </p>
+              <div class="mt-auto pt-3 border-t border-outline flex items-center justify-between text-label-sm text-on-surface-muted">
+                <div class="flex items-center gap-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrwlhNbf2n8RI645f8wprgF6HuyZTgoUA5Zj--a3zKx24A6emjzPH76CFdmO0JWLyd95DDj-_AV7KIIy1ecyszPUrI5q4Jy0uhogX8riml5uRvVOCV_LmL3GVWNEdI651HlF1SUkQReWHZcLGrHyT_UuUwSng3M6HTLOjqvj-a9fgJvmhv4fjRU23Vjt78cfExcMQA6z4r7fY4ggyZ7gi24mU-cffXGNusnKCirBOSt9UO" alt="Tác giả Minh Linh" class="w-6 h-6 rounded-full object-cover">
+                  <span class="text-deep-navy font-medium">Minh Linh</span>
+                </div>
+                <span class="tabular-nums">18/11/2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Extra Article 7 (Load More) -->
+          <article class="article-record article-grid-item group flex flex-col h-full" data-extra="true" hidden data-cat="itinerary" data-title="nha trang 4 ngày 3 đêm lặn ngắm san hô vịnh biển">
+            <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="block rounded-md overflow-hidden aspect-[4/3] bg-surface-light">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMuqMSXejswtiEW3vGeAdXQbYHVb_hdfSuD1itihzIgTyi5ZQIxHpYOvWwsjitBjmcNho83mrh4BitQifuDetLwBSgrX0mW_EbMkr6tOjtpDTSc71P3llftAFnujlI4dgqp-spuRJQ1KxRq6Y2ZlNP9Nsvr-bxsRqJQc1ec3JAYsFLRN6zgdFUcU349BKNnLRDWnKcofi0lG6W2_aUmloprXFidaeKszsP3zUEY9YsxS4jbb1Y" alt="Vịnh biển Nha Trang trong xanh" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500">
+            </a>
+            <div class="pt-4 flex flex-col flex-1 gap-2.5">
+              <div class="flex items-center gap-2.5 text-label-sm text-ocean-blue font-medium">
+                <span>Lịch trình gợi ý</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy text-balance">
+                <a href="../chi-tiet-bai-viet-mobile/ChiTietBaiVietMobile.html" class="hover:text-ocean-blue transition-colors">Nha Trang 4 ngày 3 đêm: Kết hợp nghỉ dưỡng vịnh biển &amp; đảo san hô</a>
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+                Sắp xếp thời gian hợp lý giữa ngày đi cano tham quan đảo và buổi chiều thư giãn tại resort ven biển.
+              </p>
+              <div class="mt-auto pt-3 border-t border-outline flex items-center justify-between text-label-sm text-on-surface-muted">
+                <div class="flex items-center gap-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMLZ4vx4SkY8tLugbEVZd7wMxgLN2EkFpFpps1Z2ELnBaEgzimEWZfoWRUSSzqP6Vxg7mFKPF0IwPhURQcju7slq4bDO7Dlw9jDE_A4NAxpIfneWlvvDxB74iO3yyJFb8Q46c2IZm8wKaf21Ny1BEOr-2LOEMwxDqDFMar68b_5lGi3koQj31Zy0iX7TMhYsAlosTLs2_WZBmlasMxVNAqLxpWoW20QDzRDyYLZQ-Zef5i5Q" alt="Tác giả Quang Minh" class="w-6 h-6 rounded-full object-cover">
+                  <span class="text-deep-navy font-medium">Quang Minh</span>
+                </div>
+                <span class="tabular-nums">12/11/2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Extra Article 8 (Load More) -->
+          <article class="article-record article-grid-item group flex flex-col h-full" data-extra="true" hidden data-cat="cuisine" data-title="bangkok thiên đường ẩm thực đường phố khu phố tàu yaowarat">
+            <a href="#doc-bai" class="block rounded-md overflow-hidden aspect-[4/3] bg-surface-light">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPtXCkMKU5qqQXquQAFvxfxDprE8uH3onGLZcCzfBe4fv6cpQy_rBe_2pqYxSt0-QTSDNOQlpLT_6Afke1XOr5tRWqMEQC72s926kWUsmjvyyNOItduZwEvbwDRn7Lar3hBa9HGVjsSU5UVCXAziCZJdFZdQn3NbyIgSWqdeS1UyypcRSQfKW8sMxj7RGe1JU1jiA2I1wb6X2PR3_o_MkIkYoLd5UYBC2YhcnOGFj2xRHCCq4" alt="Chùa Wat Arun và sông Chao Phraya Bangkok" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500">
+            </a>
+            <div class="pt-4 flex flex-col flex-1 gap-2.5">
+              <div class="flex items-center gap-2.5 text-label-sm text-ocean-blue font-medium">
+                <span>Ẩm thực địa phương</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy text-balance">
+                <a href="#doc-bai" class="hover:text-ocean-blue transition-colors">Một tối khám phá ẩm thực đường phố Bangkok quanh phố tàu Yaowarat</a>
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+                Gợi ý các món ăn nhất định phải thử và khung giờ thuận tiện nhất để đi bộ khám phá khu ẩm thực đêm nổi tiếng.
+              </p>
+              <div class="mt-auto pt-3 border-t border-outline flex items-center justify-between text-label-sm text-on-surface-muted">
+                <div class="flex items-center gap-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcCUeAt8MRNh0w9S64MVyA-iWj40YvQzUMEbW7zPQjITpB37ZR7Obh1p02PvL13VeATGyQevWMAVx0bg1RzGx7tc6lDnKTc2npJXP0WNyyrWGJDHfwEXRwV-Bl2co012RImzx-Dl1KqFOMHYvuEUrep8tkyie1uVEt6AKvatBsCfJYt11XUQXjKDwhcCHHankXtVCJ7JoYvDfq6TnSx1yOHXzSjHce-izWGMXZl9gcNFRblZk" alt="Tác giả Thu Hương" class="w-6 h-6 rounded-full object-cover">
+                  <span class="text-deep-navy font-medium">Thu Hương</span>
+                </div>
+                <span class="tabular-nums">05/11/2026</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" hidden class="bg-surface-light rounded-md p-10 text-center flex flex-col items-center gap-3">
+          <span class="material-symbols-outlined text-ocean-blue text-[36px]" aria-hidden="true">menu_book</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Chưa có bài viết phù hợp</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted max-w-md">Hãy thử tìm với từ khóa khác hoặc quay lại danh sách tất cả bài viết.</p>
+          <button id="empty-reset-btn" type="button" class="mt-2 px-5 py-2.5 rounded bg-warm-coral text-on-warm-coral font-label text-label-lg cursor-pointer">Xem tất cả bài viết</button>
+        </div>
+
+        <!-- Load More Row -->
+        <div id="load-more-wrap" class="pt-4 border-t border-outline flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span id="pagination-info" class="text-body-sm text-on-surface-muted tabular-nums">Đang hiển thị 7 trên 9 bài viết</span>
+          <button id="load-more-btn" type="button" class="inline-flex items-center gap-2 px-6 py-2.5 rounded border border-deep-navy text-deep-navy font-label text-label-lg hover:bg-deep-navy hover:text-on-deep-navy transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-blue">
+            <span>Xem thêm bài viết</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SUBTLE EDITORIAL BRIDGE TO TOUR DISCOVERY -->
+    <section class="bg-surface-light border-t border-outline py-12 lg:py-16">
+      <div class="max-w-[1320px] mx-auto px-5 md:px-8 lg:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-2xl flex flex-col gap-2">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy text-balance">
+            Sẵn sàng biến cảm hứng thành chuyến đi thực tế?
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            Xem các hành trình chọn lọc với lịch khởi hành cố định hàng tuần và tư vấn lịch trình riêng theo nhu cầu gia đình bạn.
+          </p>
+        </div>
+        <a href="../danh-sach-tour-discovery-mobile/DanhSachTourDiscoveryMobile.html" class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-md bg-warm-coral text-on-warm-coral font-label text-label-lg hover:brightness-95 hover:-translate-y-0.5 transition-[transform,filter] duration-150">
+          <span>Khám phá danh sách tour</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (Shared Shell with TrangChuEditorial, ChiTietTour, DanhSachTourDiscovery) -->
+  <footer class="bg-deep-navy text-on-deep-navy pt-14 pb-8">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-8 lg:px-12 flex flex-col gap-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-ocean-blue text-on-ocean-blue">
+              <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="22.5" cy="9.5" r="3.2" fill="#F18B58"></circle>
+                <path d="M18.8 12.4C17.4 8.6 15.2 5.2 12.6 3.2C13.6 6.8 15.2 10.2 17.2 13.0L18.8 12.4Z" fill="currentColor" fill-opacity="0.7"></path>
+                <path d="M3.5 24.5C11.2 21.8 17.8 17.6 22.8 12.4C24.2 11.0 26.2 10.2 28.5 10.3C26.4 11.6 24.8 13.2 23.2 15.2C18.4 21.2 11.4 24.8 3.5 24.5Z" fill="currentColor"></path>
+                <path d="M16.2 14.2C12.8 10.4 8.4 7.4 4.2 6.0C6.4 9.8 10.2 13.4 14.8 16.0L16.2 14.2Z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-deep-navy">Hải Âu Travel</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-deep-navy/85 text-pretty">
+            Công ty TNHH Du lịch Hải Âu Việt Nam. Đồng hành cùng hàng ngàn gia đình Việt trên mọi hành trình trong nước và quốc tế.
+          </p>
+          <ul class="flex flex-col gap-1 text-body-sm text-on-deep-navy/90">
+            <li>128 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</li>
+            <li class="tabular-nums">Hotline: 1900 6868</li>
+            <li>Email: xinchao@haiautravel.vn</li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-deep-navy">Danh mục tour</h3>
+          <ul class="flex flex-col gap-2 text-body-sm text-on-deep-navy/85">
+            <li><a href="../danh-sach-tour-discovery-mobile/DanhSachTourDiscoveryMobile.html" class="hover:text-on-deep-navy transition-colors">Tour trong nước</a></li>
+            <li><a href="../danh-sach-tour-discovery-mobile/DanhSachTourDiscoveryMobile.html" class="hover:text-on-deep-navy transition-colors">Tour nước ngoài</a></li>
+            <li><a href="../trang-chu-editorial-mobile/TrangChuEditorialMobile.html#uu-dai" class="hover:text-on-deep-navy transition-colors">Tour gia đình &amp; nghỉ dưỡng</a></li>
+            <li><a href="#top" class="hover:text-on-deep-navy transition-colors">Cẩm nang du lịch</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-deep-navy">Thông tin &amp; Chính sách</h3>
+          <ul class="flex flex-col gap-2 text-body-sm text-on-deep-navy/85">
+            <li><a href="#chinh-sach" class="hover:text-on-deep-navy transition-colors">Chính sách đặt tour &amp; thanh toán</a></li>
+            <li><a href="../chi-tiet-tour-mobile/ChiTietTourMobile.html#hoan-huy" class="hover:text-on-deep-navy transition-colors">Chính sách hoàn hủy</a></li>
+            <li><a href="#dieu-khoan" class="hover:text-on-deep-navy transition-colors">Điều khoản sử dụng</a></li>
+            <li><a href="#bao-mat" class="hover:text-on-deep-navy transition-colors">Chính sách bảo mật</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-deep-navy">Kết nối với chúng tôi</h3>
+          <div class="flex items-center gap-2.5">
+            <a href="#facebook" aria-label="Facebook Hải Âu Travel" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-ocean-blue text-on-ocean-blue hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">public</span>
+            </a>
+            <a href="#instagram" aria-label="Instagram Hải Âu Travel" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-ocean-blue text-on-ocean-blue hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+            </a>
+            <a href="#youtube" aria-label="YouTube Hải Âu Travel" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-ocean-blue text-on-ocean-blue hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_circle</span>
+            </a>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-deep-navy/80 text-pretty">
+            Giấy phép kinh doanh lữ hành quốc tế số: 79-1024/2026/TCDL-GP LHQT
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-on-deep-navy/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-body-sm text-on-deep-navy/75">
+        <span>© 2026 Hải Âu Travel. Bản quyền thuộc về Công ty TNHH Du lịch Hải Âu Việt Nam.</span>
+        <span>Hotline hỗ trợ 24/7: 1900 6868</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Utility Dock (Zalo & Page Top) -->
+  <div aria-label="Tiện ích nhanh" class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2.5">
+    <a href="https://zalo.me/19006868" target="_blank" rel="noopener noreferrer" aria-label="Chat Zalo tư vấn Hải Âu Travel" class="inline-flex items-center gap-2 h-11 px-4 rounded-full bg-ocean-blue text-on-ocean-blue shadow-lg hover:bg-deep-navy hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-navy">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3C6.753 3 2.5 6.805 2.5 11.5c0 2.517 1.224 4.78 3.175 6.338l-.84 3.047a.5.5 0 0 0 .705.58l3.38-1.69c.974.274 2.012.425 3.08.425 5.247 0 9.5-3.805 9.5-8.5S17.247 3 12 3Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path>
+        <path d="M8.75 9.75h6.5l-6.5 4.5h6.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span class="font-label text-label-md font-semibold">Zalo</span>
+    </a>
+    <button id="page-top-btn" type="button" aria-label="Lên đầu trang" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface text-deep-navy border border-outline shadow-lg hover:border-ocean-blue hover:text-ocean-blue hover:-translate-y-0.5 active:translate-y-0 transition-[transform,border-color,color] duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-blue">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      var backdrop = document.getElementById('mobile-menu-backdrop');
+      var menuIcon = document.getElementById('mobile-menu-icon');
+      function setMobileMenuOpen(open) {
+        if (!btn || !menu) return;
+        menu.classList.toggle('is-open', open);
+        if (backdrop) backdrop.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Đóng menu điều hướng' : 'Mở menu điều hướng');
+        btn.classList.toggle('bg-soft-aqua', open);
+        btn.classList.toggle('border-ocean-blue', open);
+        menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (menuIcon) {
+          menuIcon.textContent = open ? 'close' : 'menu';
+          menuIcon.style.transform = open ? 'rotate(90deg)' : 'rotate(0deg)';
+        }
+      }
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          setMobileMenuOpen(!menu.classList.contains('is-open'));
+        });
+        if (backdrop) {
+          backdrop.addEventListener('click', function () {
+            setMobileMenuOpen(false);
+          });
+        }
+        menu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMobileMenuOpen(false);
+          });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+            setMobileMenuOpen(false);
+          }
+        });
+      }
+
+      var catTabs = Array.prototype.slice.call(document.querySelectorAll('.cat-tab'));
+      var articles = Array.prototype.slice.call(document.querySelectorAll('.article-record'));
+      var searchInput = document.getElementById('article-search');
+      var emptyState = document.getElementById('empty-state');
+      var emptyResetBtn = document.getElementById('empty-reset-btn');
+      var loadMoreWrap = document.getElementById('load-more-wrap');
+      var loadMoreBtn = document.getElementById('load-more-btn');
+      var paginationInfo = document.getElementById('pagination-info');
+
+      var activeCat = 'all';
+      var showExtra = false;
+
+      function applyFilter() {
+        var keyword = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var visibleCount = 0;
+
+        articles.forEach(function (item) {
+          var isExtra = item.getAttribute('data-extra') === 'true';
+          var cat = item.getAttribute('data-cat');
+          var title = item.getAttribute('data-title') || '';
+          var matchCat = activeCat === 'all' || cat === activeCat;
+          var matchKeyword = !keyword || title.indexOf(keyword) !== -1;
+          var shouldShow = matchCat && matchKeyword && (!isExtra || showExtra);
+
+          if (shouldShow) {
+            item.removeAttribute('hidden');
+            visibleCount++;
+          } else {
+            item.setAttribute('hidden', '');
+          }
+        });
+
+        if (emptyState) {
+          if (visibleCount === 0) emptyState.removeAttribute('hidden');
+          else emptyState.setAttribute('hidden', '');
+        }
+
+        if (loadMoreWrap && paginationInfo && loadMoreBtn) {
+          if (visibleCount === 0) {
+            loadMoreWrap.setAttribute('hidden', '');
+          } else {
+            loadMoreWrap.removeAttribute('hidden');
+            paginationInfo.textContent = 'Đang hiển thị ' + visibleCount + ' trên ' + articles.length + ' bài viết';
+            if (showExtra || activeCat !== 'all' || keyword) {
+              loadMoreBtn.setAttribute('hidden', '');
+            } else {
+              loadMoreBtn.removeAttribute('hidden');
+            }
+          }
+        }
+      }
+
+      catTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeCat = tab.getAttribute('data-cat') || 'all';
+          catTabs.forEach(function (t) {
+            var isMatch = t === tab;
+            t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+            t.classList.toggle('text-deep-navy', isMatch);
+            t.classList.toggle('font-semibold', isMatch);
+            t.classList.toggle('border-deep-navy', isMatch);
+            t.classList.toggle('text-on-surface-muted', !isMatch);
+            t.classList.toggle('border-transparent', !isMatch);
+          });
+          applyFilter();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', function () {
+          showExtra = true;
+          applyFilter();
+        });
+      }
+
+      if (emptyResetBtn) {
+        emptyResetBtn.addEventListener('click', function () {
+          if (searchInput) searchInput.value = '';
+          if (catTabs[0]) catTabs[0].click();
+        });
+      }
+      var pageTopBtn = document.getElementById('page-top-btn');
+      if (pageTopBtn) {
+        pageTopBtn.addEventListener('click', function () {
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var startY = window.scrollY || window.pageYOffset || 0;
+          if (reduce || startY <= 0) {
+            window.scrollTo(0, 0);
+            return;
+          }
+          var duration = Math.min(720, Math.max(420, Math.round(startY * 0.28)));
+          var startTime = null;
+          function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+          }
+          function step(ts) {
+            if (startTime === null) startTime = ts;
+            var elapsed = ts - startTime;
+            var progress = Math.min(1, elapsed / duration);
+            window.scrollTo(0, Math.round(startY * (1 - easeOutCubic(progress))));
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            }
+          }
+          requestAnimationFrame(step);
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>
