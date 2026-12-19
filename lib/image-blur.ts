@@ -1,0 +1,26 @@
+// Auto-generated tiny LQIP WebP blur placeholders (~300B each) for instant smooth image loading
+export const IMAGE_BLUR_MAP: Record<string, string> = {
+  "/images/avatar_minh_linh_3x.webp": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwAgCdASoQABAABIByJZgCdAELjZbqbrJGAADNpVrEL9LTuCsCBC7N6wEdJIzwMaRB3lnp1n20s6htYez38yar7RcHWmXuokuRteIJRsLZee0MfHA/n1mh6RKoOj0AAAA=",
+  "/images/avatar_quang_minh_3x.webp": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQABAABIByJbACdADjQciSc18AAPagc2z2FE3BQdkfhVCsYcprHlLwwZsmCla5pQ9OAuQB3f0uomftuwqzGSrIIrFLvQPX6Wyl4vBdKIGdKiU6eCwwiOnVAAA=",
+  "/images/avatar_thu_huong_3x.webp": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQABAABIByJbACdAEXUcM7nQUAAP2j2Uib8OiYVoHASYq1uAsDzd9yyQg4+eIrXNon8ipg+hpGHNqCUktB3N/BoQvKK0kOKl7/cdtcDFNueU0lzIRMvwAA",
+  "/images/destination_bangkok_3x.webp": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAwABIByJYgCdAEQ3+ARqUAA4gJyAGayil9fDPWtasj6k3aPoSh2wpeY9+ggZqgVDABTeiIOgunweau4AAAA",
+  "/images/destination_da_lat_3x.webp": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoQAAwABIByJQBWACHWTB6QAPdNiy94jMwt3lqvZ2GKItoJIbrU7U+MiAw7ca/TSthNHHauNGPINtnBAAA=",
+  "/images/destination_da_nang_golden_bridge_3x.webp": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoQAAkABIByJQAAXPGpY5MAAP7g10YYHmhi7GBczQKpOIXoI/NmvOzGTZ6Wiyb6B0LuIK3uxL1QBq8Ur5CAAA==",
+  "/images/destination_hanoi_3x.webp": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAwABIByJQBdgBbBdtj0AAD8y74cMa2umb3UjuMRzVNO5i7h0rP/MI75C+jRLzmzFTSSmgeZtQC+7qJpfuqnTczAAA==",
+  "/images/destination_japan_mount_fuji_3x.webp": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAwABIByJQBOgB4DpPY+OQAA98PraJ7nqUXe9A/X4VdaEynSYUWLxV0GCfA1ck4X0sSIDhHACx1tEKf0EGgA",
+  "/images/destination_nha_trang_3x.webp": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAwABIByJbACdAD0NKKF6TAAAP6yJVmFo0nL6F3wXDVKEPiLfO9fNIxCt7p9McgYKbS5AdvgH8pxF6j9h/ISpI0sc4AA",
+  "/images/destination_phu_quoc_3x.webp": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAwABIByJbACdACv1d29FIAA/rokRUzbjroKgh00ZCtJjQUZrVkfZwPv1ZpPXiiPQaUdBKS6utmKRXIAAA==",
+  "/images/destination_singapore_3x.webp": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAwABIByJagCdAD6J2W2C0ZAAP6Rcxtjk9sHga5XA0gpBSwoKzScbrh9I3hl1XRV92eYAGReBidif5+Jw0N7Src6R3AA",
+  "/images/guide_coastal_road_check_in_3x.webp": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQAAwABIByJagCdAEO0vYan2xAAAD+xGn3qkl5jutgf5PwiqH/tGMVQYrYehWCnylYxRTW73uQP8acSxlgW4PCon6DKPAA",
+  "/images/guide_local_vietnamese_cuisine_3x.webp": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQAAwABIByJYwCdADwYEyGBQAA9pCHZk/A0LnZmQgzvX2OzS92jB0t4hoytsSshTm2Kh3V0zcHc7N7aEeIRE8TKWx4OruCqefufx67LWQLWtN2zeeYAA==",
+  "/images/hero_vietnam_bay_3x.webp": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAkABIByJbACdAEO1aQiKAD94566B7QFnPSfvIPIb3O6bZgjImX7i3HEh2e+hBcgJzQInex5qHQA",
+  "/images/offer_banner_family_group_3x.webp": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQAAkABIByJZgCdADhFIegAPY9h+fVQt8rPidcPhp8qqNK7vCS3zmB+DVjRH3flGqT6Bd3rMw1wwu8HH6tZdP0AAA=",
+  "/images/post_cover_da_lat_pine_forest_road_3x.webp": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQAAwABIByJQBdgBI/B+AAAP6r32FEu6Kg0wwaKkmC5sVtzWqRmKKraeLdaiUMScwAAA==",
+  "/images/post_cover_hanoi_old_quarter_coffee_3x.webp": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAwABIByJZACdAEGIbKcAAD79fXpShaxYP6K/V+/W+oFPcDj48/SSt0zFlC0WB9JG/2vP/QVNOC80CV2YNnlPuRTb027yd1lgAYAAAA=",
+  "/images/post_cover_japan_packing_checklist_3x.webp": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAQCdASoQAAwABIByJZgCdAEM6SAAAP7XYCBhKLHXjVOKvA5tfgE9kKA66WLjTk5kngrYAXR4HHRyZhpwl00e38SrwM5PggJgZhm+YYAAAA==",
+  "/images/post_cover_sapa_sea_of_clouds_3x.webp": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAwABIByJQBOgCHhtacaAAD+mFxf5M/SwZ9FLzyodMl4d1klnchc83KvQzT9zcV64fYvK2M9V+ONwc2FRsQA",
+  "/images/tour_hoi_an_da_nang_3x.webp": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAQAgCdASoQAAkABIByJZACdH8AFd7pEg+QAP6D/VXPmFVgoaaFn4FO7FttYO2WDrUL1Y0N2g58qAAA",
+  "/images/tour_kyoto_autumn_3x.webp": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAkABIByJZACdAEWpy4jqYAA/tHpZS1jNcGQn1sd5GKs6ZRhPuwjkzNpvKj0jt406GxA1dv6FAdXx6gTgAAA",
+  "/images/tour_phu_quoc_resort_3x.webp": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAkABIByJYgCdAELffQ8AAD9tmTgMLKdX76ldlwBuu2fVQLdYRcOw/XGWUECpgNx9ReYUA8RUrZQAAA=",
+  "/images/tour_sapa_cloud_valley_3x.webp": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACQAQCdASoQAAkABIByJQAAPlPuXgAA3g8kbaiWsdcX8UB5YkGGHu1aZ2cCABJY3nWJAV1LyBLJgoJRbndAAA=="
+};
