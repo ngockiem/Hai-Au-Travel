@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://haiau.nklamweb.com"),
+  metadataBase: new URL("https://haiau-travel.nklamweb.com"),
   title: {
     default: "Trang chủ | Hải Âu Travel",
     template: "%s | Hải Âu Travel",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "vi_VN",
-    url: "https://haiau.nklamweb.com",
+    url: "https://haiau-travel.nklamweb.com",
     siteName: "Hải Âu Travel",
     title: "Hải Âu Travel — Hành trình của bạn bắt đầu từ đây",
     description:

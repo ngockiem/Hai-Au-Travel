@@ -51,7 +51,7 @@ jobs:
           if [ -f CNAME ]; then
             cp CNAME out/CNAME
           else
-            echo "haiau.nklamweb.com" > out/CNAME
+            echo "haiau-travel.nklamweb.com" > out/CNAME
           fi
           touch out/.nojekyll
 

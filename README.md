@@ -2,7 +2,7 @@
 
 > **Lưu ý quan trọng:** Đây là **trang web mẫu (demo)** — toàn bộ nội dung, lịch trình, giá tour, số điện thoại (`1900 xxxxxx`) và email (`lienhe@nklamweb.com`) chỉ mang tính minh họa và là sản phẩm của **[NK làm web](https://nklamweb.com)**.
 
-Website demo trực tiếp: **https://haiau.nklamweb.com**
+Website demo trực tiếp: **https://haiau-travel.nklamweb.com**
 
 ---
 
@@ -72,7 +72,7 @@ npm run build:gh-pages
 
 Dự án đã được cấu hình sẵn:
 - `.github/workflows/deploy.yml` (tự động build & deploy mỗi khi push lên nhánh `main`).
-- `CNAME` và `public/CNAME` chứa tên miền thuần `haiau.nklamweb.com`.
+- `CNAME` và `public/CNAME` chứa tên miền thuần `haiau-travel.nklamweb.com`.
 - `public/.nojekyll` giúp GitHub Pages phục vụ đầy đủ thư mục `_next/`.
 
 ### Bước 1: Bật GitHub Pages trên Repository
@@ -85,16 +85,16 @@ Dự án đã được cấu hình sẵn:
 1. Đăng nhập **Cloudflare Dashboard**, chọn tên miền `nklamweb.com` → mục **DNS → Records**.
 2. Thêm bản ghi mới:
    - **Type:** `CNAME`
-   - **Name:** `haiau`
+   - **Name:** `haiau-travel`
    - **Target:** `<ten-tai-khoan-github>.github.io` *(ví dụ: `ngockiem.github.io`)*
    - **Proxy status:** **Tắt Proxy (DNS only — biểu tượng đám mây xám)** trong bước xác thực để GitHub Pages kiểm tra DNS và cấp chứng chỉ SSL Let's Encrypt thành công.
    - **TTL:** Auto
 
 ### Bước 3: Xác thực tên miền & bật Enforce HTTPS
 1. Quay lại **GitHub → Settings → Pages → Custom domain**.
-2. Kiểm tra ô tên miền hiển thị `haiau.nklamweb.com` (được tự động nhận từ file `CNAME`) và đợi thông báo **DNS check successful**.
+2. Kiểm tra ô tên miền hiển thị `haiau-travel.nklamweb.com` (được tự động nhận từ file `CNAME`) và đợi thông báo **DNS check successful**.
 3. Sau khi chứng chỉ TLS/SSL được cấp (thường mất 5–15 phút), tích chọn **Enforce HTTPS**.
-4. Truy cập `https://haiau.nklamweb.com` để kiểm tra. *(Lưu ý: chỉ bật lại Cloudflare Proxy nếu bạn cấu hình SSL/TLS ở chế độ **Full (strict)** sau khi GitHub đã cấp xong chứng chỉ).*
+4. Truy cập `https://haiau-travel.nklamweb.com` để kiểm tra. *(Lưu ý: chỉ bật lại Cloudflare Proxy nếu bạn cấu hình SSL/TLS ở chế độ **Full (strict)** sau khi GitHub đã cấp xong chứng chỉ).*
 
 ---
 
